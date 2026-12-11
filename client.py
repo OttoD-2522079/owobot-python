@@ -26,7 +26,7 @@ YELLOW = "\033[38;5;220m"
 RED = "\033[38;5;196m"
 CYAN = "\033[38;5;51m"
 
-DEFAULT_SERVER_URL = os.environ.get("OWO_SERVER_URL", "https://yoxaq.pythonanywhere.com")
+DEFAULT_SERVER_URL = os.environ.get("OWO_SERVER_URL", "http://74.152.67.41:5000")
 SESSION_FILE = Path.home() / ".owobot_session.json"
 
 
