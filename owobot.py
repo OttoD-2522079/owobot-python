@@ -734,7 +734,7 @@ def _reset_state() -> None:
     global gem_inventory, equipped_gems, weapons_inventory, weapon_levels, equipped_weapons
     global settings, daily_quests, quests_date, unlocked_achievements, last_hunt_time
     global ascensions, astral_shards, ascension_perks, research_lab, shrine_points
-    global tower_floor, tower_best, raid_state, raids_defeated, active_mutators
+    global tower_floor, tower_best, raid_state, raids_defeated, active_mutators, _bj_game
 
     zoo = {animal: 0 for animal in animal_stats}
     lifetime_caught = {animal: 0 for animal in animal_stats}
@@ -779,6 +779,7 @@ def _reset_state() -> None:
     raid_state = _spawn_raid_boss(1)
     raids_defeated = 0
     active_mutators = set()
+    _bj_game = None
     _clear_dirty()
 
 def _clear_dirty() -> None:
@@ -3914,8 +3915,79 @@ def _bj_score(hand: list[str]) -> int:
         aces -= 1
     return total
 
+def _bj_finish(game: dict, notices: list[str]) -> None:
+    global coins, _dirty_economy, _bj_game
+    bet = game["bet"]
+    p_hand = game["p_hand"]
+    d_hand = game["d_hand"]
+    ranks = game["deck"]
+    p_val = _bj_score(p_hand)
+
+    if p_val > 21:
+        print(f"Your hand: {', '.join(p_hand)} ({p_val}) — BUST! Lost {RED}-{bet:,} coins{RESET} (Balance: {coins:,})")
+    else:
+        while _bj_score(d_hand) < 17:
+            d_hand.append(ranks.pop())
+        d_val = _bj_score(d_hand)
+        print(f"Final — You: {', '.join(p_hand)} ({p_val}) | Dealer: {', '.join(d_hand)} ({d_val})")
+        if d_val > 21 or p_val > d_val:
+            _add_coins(bet * 2, notices=notices)
+            print(f"You win {GREEN}+{bet:,} coins{RESET}! (Balance: {coins:,})")
+        elif p_val == d_val:
+            _add_coins(bet, track_quest=False)
+            print(f"Push! Your {bet:,} coins were returned. (Balance: {coins:,})")
+        else:
+            print(f"Dealer wins! Lost {RED}-{bet:,} coins{RESET}. (Balance: {coins:,})")
+
+    _bj_game = None
+    _check_achievements(notices=notices)
+    for n in notices:
+        print(n)
+    _save_dirty()
+
+
+def _bj_step(move: str) -> None:
+    global coins, _dirty_economy, _bj_game
+    if _bj_game is None:
+        return
+    game = _bj_game
+    p_hand = game["p_hand"]
+    d_hand = game["d_hand"]
+    ranks = game["deck"]
+    notices: list[str] = []
+
+    if move in ("d", "double", "dd"):
+        if len(p_hand) != 2:
+            print("You can only double down on your opening 2-card hand! Type 'hit' (h) or 'stand' (s).")
+            return
+        if coins < game["bet"]:
+            print(f"Not enough coins to double down (need {game['bet']:,}, have {coins:,})! Type 'hit' (h) or 'stand' (s).")
+            return
+        coins -= game["bet"]
+        game["bet"] *= 2
+        _dirty_economy = True
+        p_hand.append(ranks.pop())
+        print(f"Doubled down! New bet: {YELLOW}{game['bet']:,} coins{RESET}")
+        _bj_finish(game, notices)
+        return
+
+    if move in ("h", "hit"):
+        p_hand.append(ranks.pop())
+        p_val = _bj_score(p_hand)
+        if p_val >= 21:
+            _bj_finish(game, notices)
+        else:
+            print(f"Your hand: {', '.join(p_hand)} ({p_val}) | Dealer shows: {d_hand[0]}, ?")
+            print("Type 'hit' (h) or 'stand' (s)!")
+            _save_dirty()
+        return
+
+    # stand
+    _bj_finish(game, notices)
+
+
 def owobj(args: str = "") -> None:
-    global coins, _dirty_economy
+    global coins, _dirty_economy, _bj_game
     parts = args.strip().lower().split()
     if not parts:
         print("Usage: 'owo bj <amount|all>'")
@@ -3938,53 +4010,33 @@ def owobj(args: str = "") -> None:
         _add_coins(payout, notices=notices)
         print(f"Your hand: {', '.join(p_hand)} (21) | Dealer: {', '.join(d_hand)} ({_bj_score(d_hand)})")
         print(f"{YELLOW}{BOLD}BLACKJACK!{RESET} Won {GREEN}+{payout - bet:,} coins{RESET} (Balance: {coins:,})")
-    else:
-        stand_at = 17
-        if len(parts) >= 2 and parts[1].isdigit():
-            stand_at = max(12, min(21, int(parts[1])))
-        while True:
-            p_val = _bj_score(p_hand)
-            print(f"Your hand: {', '.join(p_hand)} ({p_val}) | Dealer shows: {d_hand[0]}, ?")
-            if p_val >= 21:
-                break
-            if SERVER_MODE:
-                if p_val < stand_at:
-                    print(f"Auto-hit (target {stand_at})...")
-                    p_hand.append(ranks.pop())
-                    continue
-                break
-            try:
-                move = input("Hit (h) or Stand (s)? ").strip().lower()
-            except (EOFError, KeyboardInterrupt):
-                move = "s"
-            if move in ("h", "hit"):
-                p_hand.append(ranks.pop())
-            elif move in ("s", "stand"):
-                break
-            else:
-                print("Type 'h' to hit or 's' to stand.")
+        _check_achievements(notices=notices)
+        for n in notices:
+            print(n)
+        _save_dirty()
+        return
 
+    _bj_game = {"bet": bet, "p_hand": p_hand, "d_hand": d_hand, "deck": ranks}
+    if SERVER_MODE:
         p_val = _bj_score(p_hand)
-        if p_val > 21:
-            print(f"Your hand: {', '.join(p_hand)} ({p_val}) — BUST! Lost {RED}-{bet:,} coins{RESET} (Balance: {coins:,})")
-        else:
-            while _bj_score(d_hand) < 17:
-                d_hand.append(ranks.pop())
-            d_val = _bj_score(d_hand)
-            print(f"Final — You: {', '.join(p_hand)} ({p_val}) | Dealer: {', '.join(d_hand)} ({d_val})")
-            if d_val > 21 or p_val > d_val:
-                _add_coins(bet * 2, notices=notices)
-                print(f"You win {GREEN}+{bet:,} coins{RESET}! (Balance: {coins:,})")
-            elif p_val == d_val:
-                _add_coins(bet, track_quest=False)
-                print(f"Push! Your {bet:,} coins were returned. (Balance: {coins:,})")
-            else:
-                print(f"Dealer wins! Lost {RED}-{bet:,} coins{RESET}. (Balance: {coins:,})")
+        can_dd = " | 'double' (d)" if coins >= bet else ""
+        print(f"Your hand: {', '.join(p_hand)} ({p_val}) | Dealer shows: {d_hand[0]}, ?")
+        print(f"Type 'hit' (h) or 'stand' (s){can_dd}!")
+        _save_dirty()
+        return
 
-    _check_achievements(notices=notices)
-    for n in notices:
-        print(n)
-    _save_dirty()
+    while _bj_game is not None:
+        p_val = _bj_score(p_hand)
+        can_dd = " / Double (d)" if (len(p_hand) == 2 and coins >= _bj_game["bet"]) else ""
+        print(f"Your hand: {', '.join(p_hand)} ({p_val}) | Dealer shows: {d_hand[0]}, ?")
+        try:
+            move = input(f"Hit (h) / Stand (s){can_dd}? ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            move = "s"
+        if move in ("h", "hit", "s", "stand", "d", "double", "dd"):
+            _bj_step(move)
+        else:
+            print("Type 'h' to hit, 's' to stand, or 'd' to double down.")
 
 # GEMS: INV, USE, UNEQUIP, FUSE (WITH OVERCLOCK & BULK FUSE) ####################
 def owoinv() -> None:
@@ -4629,6 +4681,19 @@ def commands(raw_q: str) -> None:
             print(f"{YELLOW}Semi-admin mode disabled.{RESET}")
         return
 
+    if _bj_game is not None:
+        if q in ("h", "hit", "s", "stand", "d", "double", "dd"):
+            _bj_step(q)
+            return
+        if q in ("owo bj", "owobj", "bj") or q.startswith(("owo bj ", "owobj ", "bj ")):
+            p_val = _bj_score(_bj_game["p_hand"])
+            print(
+                f"You already have a Blackjack hand in progress! "
+                f"Hand: {', '.join(_bj_game['p_hand'])} ({p_val}) | Dealer shows: {_bj_game['d_hand'][0]}, ?\n"
+                f"Type 'hit' (h), 'stand' (s), or 'double' (d)."
+            )
+            return
+
     if q in _HUNT_COMMANDS:
         owoh(ignore_cooldown=admin)
         return
@@ -4745,8 +4810,6 @@ def commands(raw_q: str) -> None:
             data["level"] = 0
             data["xp"] = 0
         save_game()
-    elif q == "version":
-        print("Running version 6 of owobot.py")
     else:
         print("Unknown command. Type 'owo help' for available commands.")
 

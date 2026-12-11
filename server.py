@@ -561,6 +561,7 @@ def _execute_player_command(username: str, display_name: str, raw_cmd: str) -> s
             owobot.last_hunt_time = meta["last_hunt_time"]
             owobot.admin = meta["admin"]
             owobot.semi_admin = meta["semi_admin"]
+            owobot._bj_game = meta.get("bj_game")
 
             buf = io.StringIO()
             with redirect_stdout(buf):
@@ -581,6 +582,7 @@ def _execute_player_command(username: str, display_name: str, raw_cmd: str) -> s
             meta["last_hunt_time"] = owobot.last_hunt_time
             meta["admin"] = owobot.admin
             meta["semi_admin"] = owobot.semi_admin
+            meta["bj_game"] = owobot._bj_game
 
             if owobot.raid_state != global_raid_before:
                 killed = owobot.raid_state["tier"] > global_raid_before["tier"]
