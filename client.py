@@ -9,15 +9,15 @@ import sys
 import urllib.error
 import urllib.request
 
+# Enable ANSI escape colors on Windows terminals
+if os.name == "nt":
+    os.system("")
+
 try:
     import certifi
     _SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 except ImportError:
     _SSL_CONTEXT = ssl.create_default_context()
-
-# Enable ANSI escape colors on Windows terminals
-if os.name == "nt":
-    os.system("")
 
 RESET = "\033[0m"
 BOLD = "\033[1m"
@@ -26,8 +26,7 @@ YELLOW = "\033[38;5;220m"
 RED = "\033[38;5;196m"
 CYAN = "\033[38;5;51m"
 
-# Replace this default URL with your hosted server URL once deployed!
-DEFAULT_SERVER_URL = os.environ.get("OWO_SERVER_URL", "http://127.0.0.1:5000")
+DEFAULT_SERVER_URL = os.environ.get("OWO_SERVER_URL", "https://yoxaq.pythonanywhere.com")
 SESSION_FILE = Path.home() / ".owobot_session.json"
 
 
@@ -41,6 +40,7 @@ def _load_session() -> dict:
 
 
 def _save_session(session: dict) -> None:
+    SESSION_FILE.parent.mkdir(parents=True, exist_ok=True)
     SESSION_FILE.write_text(json.dumps(session, indent=2), encoding="utf-8")
 
 
@@ -50,20 +50,31 @@ def _api_post(server_url: str, path: str, payload: dict) -> dict:
     req = urllib.request.Request(
         url,
         data=body,
-        headers={"Content-Type": "application/json", "User-Agent": "OwoBotClient/1.0"},
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "OwoBotClient/1.0",
+        },
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30, context=_SSL_CONTEXT) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
+    for attempt in range(2):
         try:
-            err_body = json.loads(e.read().decode("utf-8"))
-            return {"ok": False, "error": err_body.get("error", f"HTTP {e.code}")}
-        except Exception:
-            return {"ok": False, "error": f"Server returned HTTP {e.code}"}
-    except urllib.error.URLError as e:
-        return {"ok": False, "error": f"Could not reach server ({e.reason}). Check your server URL!"}
+            with urllib.request.urlopen(req, timeout=45, context=_SSL_CONTEXT) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            try:
+                err_body = json.loads(e.read().decode("utf-8"))
+                return {"ok": False, "error": err_body.get("error", f"HTTP {e.code}")}
+            except Exception:
+                return {"ok": False, "error": f"Server returned HTTP {e.code}"}
+        except TimeoutError:
+            if attempt == 0:
+                continue
+            return {"ok": False, "error": "Server timed out (PythonAnywhere may be waking up). Try your command again!"}
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, TimeoutError) and attempt == 0:
+                continue
+            return {"ok": False, "error": f"Could not reach server ({e.reason}). Check your server URL!"}
+    return {"ok": False, "error": "Request failed after retry."}
 
 
 def _authenticate(session: dict) -> dict:
@@ -75,7 +86,7 @@ def _authenticate(session: dict) -> dict:
     while True:
         choice = input("Choose (l/r/s): ").strip().lower()
         if choice in ("s", "server"):
-            new_url = input("Enter server URL (e.g. https://yoxaq.pythonanywhere.com): ").strip().rstrip("/")
+            new_url = input("Enter server URL (e.g. https://yourname.pythonanywhere.com): ").strip().rstrip("/")
             if new_url:
                 if not new_url.startswith(("http://", "https://")):
                     new_url = "https://" + new_url
