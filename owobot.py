@@ -918,7 +918,7 @@ def _get_conn() -> sqlite3.Connection:
         if _db_conn is not None:
             _db_conn.close()
         conn = sqlite3.connect(DB_FILE)
-        conn.execute("PRAGMA journal_mode = WAL")
+        conn.execute("PRAGMA journal_mode = DELETE")
         conn.execute("PRAGMA synchronous = NORMAL")
         conn.execute("PRAGMA temp_store = MEMORY")
         _db_conn = conn
