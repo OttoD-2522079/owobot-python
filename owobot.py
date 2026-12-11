@@ -48,6 +48,8 @@ admin = False
 semi_admin = False
 SERVER_MODE = False
 
+BOT_VERSION = "v6.1"
+
 _ADMIN_SALT = bytes.fromhex("c3f83367047f60a014b491799f370d0f")
 _ADMIN_HASH = bytes.fromhex("2e3deea9b496f768e5efba8b513368f0e8fb39a5610d96e811965aa5c8b5caa1")
 
@@ -186,14 +188,14 @@ zoo_points = {
 }
 
 SELL_VALUES = {
-    "common": 10,
-    "uncommon": 35,
-    "rare": 120,
-    "epic": 600,
-    "mythic": 2500,
-    "legendary": 10000,
-    "fabled": 50000,
-    "hidden": 250000,
+    "common": 3,
+    "uncommon": 10,
+    "rare": 35,
+    "epic": 180,
+    "mythic": 750,
+    "legendary": 3000,
+    "fabled": 15000,
+    "hidden": 75000,
     "cheats": 888888,
 }
 
@@ -421,7 +423,7 @@ ASCENSION_PERKS = {
     "extra_catch": {"name": "Twin Nets",       "base_cost": 10, "max": None, "desc": "+1 extra animal per hunt per level"},
     "keep_gear":   {"name": "Soulbound Vault", "base_cost": 5,  "max": 3,    "desc": "Keep +1 equipped weapon slot on Ascend (max 3)"},
     "power":       {"name": "Starlit Might",   "base_cost": 3,  "max": None, "desc": "+5% all animal HP & STR per level"},
-    "wealth":      {"name": "Astral Greed",    "base_cost": 3,  "max": None, "desc": "+15% coins & battle XP per level"},
+    "wealth":      {"name": "Astral Greed",    "base_cost": 3,  "max": None, "desc": "+10% coins & battle XP per level"},
 }
 
 RESEARCH_LAB = {
@@ -497,59 +499,59 @@ _AUTO_FUSE_ORDER = ("common", "uncommon", "rare", "epic", "mythic", "legendary")
 
 QUEST_POOL = (
     # Starter Quests (5)
-    ("hunt",            15,      400, "diamond:uncommon",  "Hunt 15 times"),
-    ("battle_win",       5,      600, "star:uncommon",     "Win 5 battles"),
-    ("catch_rare_plus",  3,      750, "heart:rare",        "Catch 3 Rare+ animals"),
-    ("sell_or_sac",      5,      350, "diamond:common",    "Sell or sacrifice 5 animals"),
-    ("earn_coins",    1000,      500, "heart:uncommon",    "Earn 1,000 coins"),
+    ("hunt",            15,      150, "diamond:uncommon",  "Hunt 15 times"),
+    ("battle_win",       5,      250, "star:uncommon",     "Win 5 battles"),
+    ("catch_rare_plus",  3,      300, "heart:rare",        "Catch 3 Rare+ animals"),
+    ("sell_or_sac",      5,      150, "diamond:common",    "Sell or sacrifice 5 animals"),
+    ("earn_coins",    1000,      200, "heart:uncommon",    "Earn 1,000 coins"),
     # Mid-Game Quests (20)
-    ("hunt",            50,     1500, "diamond:rare",      "Hunt 50 times"),
-    ("hunt",           150,     4000, "diamond:epic",      "Hunt 150 times"),
-    ("hunt",           400,    10000, "diamond:mythic",    "Hunt 400 times"),
-    ("battle_win",      15,     2000, "star:rare",         "Win 15 battles"),
-    ("battle_win",      40,     5500, "star:epic",         "Win 40 battles"),
-    ("battle_win",     100,    14000, "star:mythic",       "Win 100 battles"),
-    ("catch_rare_plus", 10,     2200, "heart:epic",        "Catch 10 Rare+ animals"),
-    ("catch_rare_plus", 30,     6500, "heart:mythic",      "Catch 30 Rare+ animals"),
-    ("catch_epic_plus",  2,     4500, "heart:epic",        "Catch 2 Epic+ animals"),
-    ("catch_epic_plus",  8,    15000, "heart:legendary",   "Catch 8 Epic+ animals"),
-    ("sell_or_sac",     25,     1800, "diamond:rare",      "Sell or sacrifice 25 animals"),
-    ("sell_or_sac",    100,     6000, "star:epic",         "Sell or sacrifice 100 animals"),
-    ("earn_coins",   10000,     2500, "heart:rare",        "Earn 10,000 coins"),
-    ("earn_coins",   50000,    10000, "star:epic",         "Earn 50,000 coins"),
-    ("earn_coins",  250000,    35000, "diamond:legendary", "Earn 250,000 coins"),
-    ("boss_win",         1,     3500, "star:rare",         "Defeat 1 Boss in battle"),
-    ("boss_win",         5,    15000, "diamond:mythic",    "Defeat 5 Bosses in battle"),
-    ("fuse_gems",        3,     3000, "heart:rare",        "Fuse gems 3 times"),
-    ("tower_clear",      5,     8000, "star:epic",         "Clear 5 Abyss Tower floors"),
-    ("raid_attack",      5,    12000, "diamond:epic",      "Attack a World Raid Boss 5 times"),
+    ("hunt",            50,      600, "diamond:rare",      "Hunt 50 times"),
+    ("hunt",           150,     1500, "diamond:epic",      "Hunt 150 times"),
+    ("hunt",           400,     3500, "diamond:mythic",    "Hunt 400 times"),
+    ("battle_win",      15,      800, "star:rare",         "Win 15 battles"),
+    ("battle_win",      40,     2000, "star:epic",         "Win 40 battles"),
+    ("battle_win",     100,     5000, "star:mythic",       "Win 100 battles"),
+    ("catch_rare_plus", 10,      850, "heart:epic",        "Catch 10 Rare+ animals"),
+    ("catch_rare_plus", 30,     2500, "heart:mythic",      "Catch 30 Rare+ animals"),
+    ("catch_epic_plus",  2,     1800, "heart:epic",        "Catch 2 Epic+ animals"),
+    ("catch_epic_plus",  8,     5500, "heart:legendary",   "Catch 8 Epic+ animals"),
+    ("sell_or_sac",     25,      700, "diamond:rare",      "Sell or sacrifice 25 animals"),
+    ("sell_or_sac",    100,     2200, "star:epic",         "Sell or sacrifice 100 animals"),
+    ("earn_coins",   10000,     1000, "heart:rare",        "Earn 10,000 coins"),
+    ("earn_coins",   50000,     3500, "star:epic",         "Earn 50,000 coins"),
+    ("earn_coins",  250000,    12000, "diamond:legendary", "Earn 250,000 coins"),
+    ("boss_win",         1,     1400, "star:rare",         "Defeat 1 Boss in battle"),
+    ("boss_win",         5,     5500, "diamond:mythic",    "Defeat 5 Bosses in battle"),
+    ("fuse_gems",        3,     1200, "heart:rare",        "Fuse gems 3 times"),
+    ("tower_clear",      5,     3000, "star:epic",         "Clear 5 Abyss Tower floors"),
+    ("raid_attack",      5,     4500, "diamond:epic",      "Attack a World Raid Boss 5 times"),
 )
 _QUEST_LABELS = {(q[0], q[1]): q[4] for q in QUEST_POOL}
 
 ACHIEVEMENTS = (
-    ("first_hunt",        "First Steps",      "Hunt for the first time",         100,   None),
-    ("hunter_100",        "Seasoned Hunter",  "Complete 100 hunts",             1000,   "diamond:rare"),
-    ("hunter_1k",         "Master Tracker",   "Complete 1,000 hunts",           5000,   "diamond:epic"),
-    ("hunter_10k",        "Relentless Hunter","Complete 10,000 hunts",         35000,   "diamond:mythic"),
-    ("hunter_100k",       "Apex Predator",    "Complete 100,000 hunts",       250000,   "diamond:fabled"),
-    ("hunter_1m",         "Million Hunter",   "Complete 1,000,000 hunts",    1000000,   "diamond:hidden"),
-    ("first_win",         "First Victory",    "Win your first battle",           150,   None),
-    ("warrior_25",        "Battle Veteran",   "Win 25 battles",                 1500,   "star:rare"),
-    ("warrior_250",       "Arena Champion",   "Win 250 battles",               15000,   "star:epic"),
-    ("warrior_2500",      "Warlord",          "Win 2,500 battles",            100000,   "star:legendary"),
-    ("warrior_25k",       "Grand Marshal",    "Win 25,000 battles",           500000,   "star:fabled"),
-    ("streak_10",         "Unstoppable",      "Reach a 10-win streak",          1000,   "heart:epic"),
-    ("streak_20",         "Legend",           "Reach a 20-win streak",          3000,   "star:mythic"),
-    ("boss_slayer",       "Boss Slayer",      "Defeat a Boss in battle",        2000,   "diamond:epic"),
-    ("complete_common",   "Common Curator",   "Discover all Common animals",     500,   None),
-    ("complete_uncommon", "Uncommon Curator", "Discover all Uncommon animals",  1000,   None),
-    ("complete_rare",     "Rare Curator",     "Discover all Rare animals",      2500,   None),
-    ("zoo_half",          "Halfway There",    "Discover 20/40 animals",         3000,   "heart:mythic"),
-    ("rich_10k",          "High Roller",      "Hold 10,000+ coins at once",     1000,   "star:epic"),
-    ("first_ascend",      "Starborn",         "Ascend for the first time",     50000,   "heart:fabled"),
-    ("first_awaken",      "Awakened Power",   "Awaken any animal",            100000,   "star:fabled"),
-    ("tower_100",         "Abyss Conqueror",  "Clear Tower Floor 100",        500000,   "star:hidden"),
-    ("raid_slayer",       "World Breaker",    "Defeat a World Raid Boss",     250000,   "diamond:fabled"),
+    ("first_hunt",        "First Steps",      "Hunt for the first time",          50,   None),
+    ("hunter_100",        "Seasoned Hunter",  "Complete 100 hunts",              400,   "diamond:rare"),
+    ("hunter_1k",         "Master Tracker",   "Complete 1,000 hunts",           2000,   "diamond:epic"),
+    ("hunter_10k",        "Relentless Hunter","Complete 10,000 hunts",         12000,   "diamond:mythic"),
+    ("hunter_100k",       "Apex Predator",    "Complete 100,000 hunts",        85000,   "diamond:fabled"),
+    ("hunter_1m",         "Million Hunter",   "Complete 1,000,000 hunts",     350000,   "diamond:hidden"),
+    ("first_win",         "First Victory",    "Win your first battle",            75,   None),
+    ("warrior_25",        "Battle Veteran",   "Win 25 battles",                  600,   "star:rare"),
+    ("warrior_250",       "Arena Champion",   "Win 250 battles",                5500,   "star:epic"),
+    ("warrior_2500",      "Warlord",          "Win 2,500 battles",             35000,   "star:legendary"),
+    ("warrior_25k",       "Grand Marshal",    "Win 25,000 battles",           175000,   "star:fabled"),
+    ("streak_10",         "Unstoppable",      "Reach a 10-win streak",           400,   "heart:epic"),
+    ("streak_20",         "Legend",           "Reach a 20-win streak",          1200,   "star:mythic"),
+    ("boss_slayer",       "Boss Slayer",      "Defeat a Boss in battle",         800,   "diamond:epic"),
+    ("complete_common",   "Common Curator",   "Discover all Common animals",     200,   None),
+    ("complete_uncommon", "Uncommon Curator", "Discover all Uncommon animals",   400,   None),
+    ("complete_rare",     "Rare Curator",     "Discover all Rare animals",      1000,   None),
+    ("zoo_half",          "Halfway There",    "Discover 20/40 animals",         1200,   "heart:mythic"),
+    ("rich_10k",          "High Roller",      "Hold 10,000+ coins at once",      400,   "star:epic"),
+    ("first_ascend",      "Starborn",         "Ascend for the first time",     18000,   "heart:fabled"),
+    ("first_awaken",      "Awakened Power",   "Awaken any animal",             35000,   "star:fabled"),
+    ("tower_100",         "Abyss Conqueror",  "Clear Tower Floor 100",        175000,   "star:hidden"),
+    ("raid_slayer",       "World Breaker",    "Defeat a World Raid Boss",      90000,   "diamond:fabled"),
 )
 _ACH_MAP = {a[0]: a for a in ACHIEVEMENTS}
 
@@ -1413,12 +1415,31 @@ def _format_animal_name(name: str) -> str:
     awk_prefix = f"{YELLOW}★{RESET}" if name in awakened else ""
     return f"{awk_prefix}{v_prefix}{col}{name}{RESET}"
 
-def _format_weapon_name(wid: str) -> str:
+def _format_weapon_name(wid: str, lvl_override: int | None = None) -> str:
     w = WEAPONS[wid]
-    lvl = weapon_levels.get(wid, 0)
+    lvl = weapon_levels.get(wid, 0) if lvl_override is None else lvl_override
     col = GOLD if w["relic"] else CYAN
     lvl_tag = f" +{lvl}" if lvl > 0 else ""
     return f"{col}{w['name']}{lvl_tag}{RESET}"
+
+def _apply_gear_stat_mods(hp_val: float, str_val: float, mask: int, scale: float) -> tuple[float, float]:
+    if mask & EFF_HP_BOOST:
+        hp_val *= 1.0 + 0.25 * scale
+    if mask & EFF_EVASION:
+        hp_val *= 1.0 + 0.10 * scale
+    if mask & EFF_STR_BOOST:
+        str_val *= 1.0 + 0.20 * scale
+    return hp_val, str_val
+
+def _roll_enemy_gear(is_boss: bool, enemy_lvl: int) -> tuple[int, float, str]:
+    """Rolls a random weapon or relic for an enemy/boss. Returns (mask, scale, display_name)."""
+    if enemy_lvl < 0:
+        return 0, 1.0, f"{grey}None{RESET}"
+    relic_chance = 0.65 if is_boss else (0.20 if (enemy_lvl >= 25 or settings.get("difficulty") == "hard") else 0.10)
+    wid = random.choice(RELIC_IDS) if random.random() < relic_chance else random.choice(BASE_WEAPON_IDS)
+    e_w_lvl = min(MAX_WEAPON_LEVEL, max(0, enemy_lvl // 25))
+    scale = 1.0 + 0.02 * e_w_lvl
+    return _WEAPON_MASK[wid], scale, _format_weapon_name(wid, lvl_override=e_w_lvl)
 
 def _add_coins(amount: int, track_quest: bool = True, notices: list[str] | None = None) -> None:
     global coins, _dirty_economy
@@ -1562,7 +1583,7 @@ def _apply_auto_sell_for_counts(counts: dict[str, int], notices: list[str] | Non
             sold += sellable
             earned += sellable * SELL_VALUES[rarity]
     if earned > 0:
-        wealth_mult = 1.0 + ascension_perks.get("wealth", 0) * 0.15
+        wealth_mult = 1.0 + ascension_perks.get("wealth", 0) * 0.10
         earned = round(earned * wealth_mult)
         _add_coins(earned, notices=notices)
     return sold, earned
@@ -1680,7 +1701,6 @@ def owoh(ignore_cooldown: bool = False, save: bool = True) -> None:
         _save_dirty()
 
 def _player_multi_hunt(count: int) -> None:
-    global last_hunt_time, _dirty_gems_eq
     if count <= 1:
         owoh(ignore_cooldown=admin)
         return
@@ -1693,77 +1713,84 @@ def _player_multi_hunt(count: int) -> None:
         if elapsed < eff_cd:
             print(f"Please wait {round(eff_cd - elapsed, 1)}s before multi-hunting again!")
             return
-    if not semi_admin:
-        for gtype in ("diamond", "heart"):
-            eq = equipped_gems[gtype]
-            if eq is not None:
-                used = min(eq["uses"], count)
-                eq["uses"] -= used
-                _dirty_gems_eq = True
-                if eq["uses"] <= 0:
-                    tier = eq["tier"]
-                    print(f"Your {rarity_colours.get(tier, '')}{tier} {gtype}{RESET} gem broke!")
-                    equipped_gems[gtype] = None
-                    auto_lines: list[str] = []
-                    _try_auto_equip(gtype, auto_lines)
-                    for al in auto_lines:
-                        print(al)
     _bulk_hunt(count)
 
 
 def _bulk_hunt(count: int) -> None:
-    global last_hunt_time, hunts, _dirty_stats
+    global last_hunt_time, hunts, _dirty_stats, _dirty_gems_eq
     if count <= 0:
         return
 
     t0 = time.perf_counter()
+    notices: list[str] = []
+    total_counts: Counter[str] = Counter()
+    total_caught = 0
+    remaining = count
 
-    for gtype in ("diamond", "heart"):
-        eq = equipped_gems[gtype]
-        if eq is not None and eq["uses"] <= 0:
-            owoh(ignore_cooldown=True, save=False)
-            count -= 1
-            if count <= 0:
-                _save_dirty()
-                return
-            break
+    while remaining > 0:
+        chunk = remaining
+        if not semi_admin:
+            for gtype in ("diamond", "heart"):
+                eq = equipped_gems[gtype]
+                if eq is not None:
+                    if eq["uses"] <= 0:
+                        tier = eq["tier"]
+                        notices.append(f"Your {rarity_colours.get(tier, '')}{tier} {gtype}{RESET} gem broke!")
+                        equipped_gems[gtype] = None
+                        _dirty_gems_eq = True
+                        _try_auto_equip(gtype, notices)
+                        eq = equipped_gems[gtype]
+                    if eq is not None:
+                        chunk = min(chunk, eq["uses"])
 
-    base_catch, frac_extra = _calc_hunt_catch_count()
-    extra_catches = 0
-    if frac_extra > 0.0:
-        extra_catches = (
-            int(_NP_RNG.binomial(count, frac_extra))
-            if _HAS_NUMPY
-            else _sample_binomial_fallback(count, frac_extra)
-        )
-    total_caught = count * base_catch + extra_catches
+        base_catch, frac_extra = _calc_hunt_catch_count()
+        extra_catches = 0
+        if frac_extra > 0.0:
+            extra_catches = (
+                int(_NP_RNG.binomial(chunk, frac_extra))
+                if _HAS_NUMPY
+                else _sample_binomial_fallback(chunk, frac_extra)
+            )
+        chunk_caught = chunk * base_catch + extra_catches
+        total_caught += chunk_caught
 
-    luck_key = max(1, round(get_total_luck_mult() * 10_000))
-    cum_w, probs = _get_hunt_probs(luck_key)
+        luck_key = max(1, round(get_total_luck_mult() * 10_000))
+        _, probs = _get_hunt_probs(luck_key)
 
-    total_counts: dict[str, int] = {}
-    if _HAS_NUMPY:
-        # Exact single-call multinomial draw: 10M+ catches in <1ms!
-        draws = _NP_RNG.multinomial(total_caught, probs)
-        for animal, c_val in zip(all_animals, draws.tolist()):
-            if c_val > 0:
-                total_counts[animal] = c_val
-    else:
-        # Pure-Python fallback: sequential binomial decomposition (O(40), also <1ms!)
-        rem = total_caught
-        rem_p = 1.0
-        for idx, animal in enumerate(all_animals):
-            if rem <= 0:
-                break
-            if idx == len(all_animals) - 1:
-                c_val = rem
-            else:
-                p_cond = min(1.0, probs[idx] / rem_p) if rem_p > 0 else 0.0
-                c_val = _sample_binomial_fallback(rem, p_cond)
-                rem -= c_val
-                rem_p -= probs[idx]
-            if c_val > 0:
-                total_counts[animal] = c_val
+        if _HAS_NUMPY:
+            draws = _NP_RNG.multinomial(chunk_caught, probs)
+            for animal, c_val in zip(all_animals, draws.tolist()):
+                if c_val > 0:
+                    total_counts[animal] += c_val
+        else:
+            rem = chunk_caught
+            rem_p = 1.0
+            for idx, animal in enumerate(all_animals):
+                if rem <= 0:
+                    break
+                if idx == len(all_animals) - 1:
+                    c_val = rem
+                else:
+                    p_cond = min(1.0, probs[idx] / rem_p) if rem_p > 0 else 0.0
+                    c_val = _sample_binomial_fallback(rem, p_cond)
+                    rem -= c_val
+                    rem_p -= probs[idx]
+                if c_val > 0:
+                    total_counts[animal] += c_val
+
+        if not semi_admin:
+            for gtype in ("diamond", "heart"):
+                eq = equipped_gems[gtype]
+                if eq is not None:
+                    eq["uses"] -= chunk
+                    _dirty_gems_eq = True
+                    if eq["uses"] <= 0:
+                        tier = eq["tier"]
+                        notices.append(f"Your {rarity_colours.get(tier, '')}{tier} {gtype}{RESET} gem broke!")
+                        equipped_gems[gtype] = None
+                        _try_auto_equip(gtype, notices)
+
+        remaining -= chunk
 
     rare_plus_caught = 0
     epic_plus_caught = 0
@@ -1778,7 +1805,6 @@ def _bulk_hunt(count: int) -> None:
         if animal in _EPIC_PLUS:
             epic_plus_caught += c
 
-        # Exact binomial variant rolls per caught species
         for vkey in VARIANT_ORDER:
             p_v = VARIANTS[vkey]["chance"]
             hits = (
@@ -1791,7 +1817,6 @@ def _bulk_hunt(count: int) -> None:
                 variant_totals[vkey] += hits
                 _dirty_variants.add(animal)
 
-    notices: list[str] = []
     sold_cnt, sold_coins = _apply_auto_sell_for_counts(total_counts, notices=notices)
 
     hunts += count
@@ -2444,11 +2469,11 @@ def owob(save: bool = True, out_buf: list[str] | None = None, silent: bool = Fal
     diff = settings["difficulty"]
     if diff == "easy":
         min_e_lvl, max_e_lvl = 0, max(0, int(p_max_lvl * 0.5))
-        diff_coin_mult = 0.8
+        diff_coin_mult = 0.7
     elif diff == "hard":
         min_e_lvl = max(0, int(p_max_lvl * 0.85))
         max_e_lvl = max(min_e_lvl, int(p_max_lvl * 1.15) + (1 if p_max_lvl > 0 else 0))
-        diff_coin_mult = 1.5
+        diff_coin_mult = 1.35
     else:
         min_e_lvl = max(0, int(p_max_lvl * 0.5))
         max_e_lvl = max(min_e_lvl, p_max_lvl)
@@ -2476,21 +2501,29 @@ def owob(save: bool = True, out_buf: list[str] | None = None, silent: bool = Fal
         b_name = random.choice(_BOSS_POOL)
         e_lvl = -8888 if is_admin else max(1, max_e_lvl + 3)
         st = get_animal_stats(b_name, level_override=e_lvl, include_dup_bonus=False, for_player=False)
-        hp10 = round(st["health"] * (1.0 if is_admin else 2.2 * e_stat_mult) * 10)
-        str10 = max(1, round(st["strength"] * 1.35 * e_stat_mult * 10)) if not is_admin else round(st["strength"] * 10)
+        g_mask, g_scale, g_disp = _roll_enemy_gear(True, e_lvl)
+        hp_v = st["health"] * (1.0 if is_admin else 2.2 * e_stat_mult)
+        str_v = st["strength"] * (1.0 if is_admin else 1.35 * e_stat_mult)
+        hp_v, str_v = _apply_gear_stat_mods(hp_v, str_v, g_mask, g_scale)
+        hp10 = round(hp_v * 10)
+        str10 = max(1, round(str_v * 10)) if not is_admin else round(str_v * 10)
         eteam.append([
             1, f"[BOSS] {b_name}", e_lvl, hp10, max(1, hp10), str10,
-            animal_stats[b_name]["role"], _ANIMAL_COLOUR[b_name], 0, 0, 1.0, False, f"{grey}None{RESET}",
+            animal_stats[b_name]["role"], _ANIMAL_COLOUR[b_name], g_mask, 0, g_scale, False, g_disp,
         ])
     else:
         for slot_nr, name in enumerate(random.sample(all_animals, 3), 1):
             e_lvl = -8888 if is_admin else randint(min_e_lvl, max(min_e_lvl, max_e_lvl))
             st = get_animal_stats(name, level_override=e_lvl, include_dup_bonus=False, for_player=False)
-            hp10 = round(st["health"] * e_stat_mult * 10)
-            str10 = max(1, round(st["strength"] * e_stat_mult * 10)) if not is_admin else round(st["strength"] * 10)
+            g_mask, g_scale, g_disp = _roll_enemy_gear(False, e_lvl)
+            hp_v = st["health"] * e_stat_mult
+            str_v = st["strength"] * e_stat_mult
+            hp_v, str_v = _apply_gear_stat_mods(hp_v, str_v, g_mask, g_scale)
+            hp10 = round(hp_v * 10)
+            str10 = max(1, round(str_v * 10)) if not is_admin else round(str_v * 10)
             eteam.append([
                 slot_nr, name, e_lvl, hp10, max(1, hp10), str10,
-                animal_stats[name]["role"], _ANIMAL_COLOUR[name], 0, 0, 1.0, False, f"{grey}None{RESET}",
+                animal_stats[name]["role"], _ANIMAL_COLOUR[name], g_mask, 0, g_scale, False, g_disp,
             ])
 
     header_out: list[str] = []
@@ -2533,7 +2566,7 @@ def owob(save: bool = True, out_buf: list[str] | None = None, silent: bool = Fal
     star_eq = equipped_gems["star"]
     star_mult = gem_stats[star_eq["tier"]]["xp_mult"] if star_eq else 1.0
     shrine_star_mult = 1.0 + get_shrine_level("star") * 0.05
-    asc_wealth_mult = 1.0 + ascension_perks.get("wealth", 0) * 0.15
+    asc_wealth_mult = 1.0 + ascension_perks.get("wealth", 0) * 0.10
     lab_xp_mult = 1.0 + research_lab.get("xp_boost", 0) * 0.10
     lab_boss_mult = 1.0 + research_lab.get("boss_loot", 0) * 0.15
 
@@ -2543,11 +2576,11 @@ def owob(save: bool = True, out_buf: list[str] | None = None, silent: bool = Fal
     if not player_won:
         streak = 0
         losses += 1
-        _add_coins(15, notices=notice_sink)
+        _add_coins(5, notices=notice_sink)
         if not silent:
             end_lines.append(f"All your animals have died in {rounds_elapsed} round(s), you lose!")
             end_lines.append(f"Streak: {streak}")
-            end_lines.append(f"Consolation prize: +{YELLOW}15 coins{RESET}")
+            end_lines.append(f"Consolation prize: +{YELLOW}5 coins{RESET}")
 
         if rand() < 0.50:
             g_type = random.choice(GEM_TYPES)
@@ -2566,9 +2599,9 @@ def owob(save: bool = True, out_buf: list[str] | None = None, silent: bool = Fal
             bosses_defeated += 1
             _dirty_economy = True
 
-        boss_mult = (5.0 * lab_boss_mult) if is_boss else 1.0
+        boss_mult = (3.0 * lab_boss_mult) if is_boss else 1.0
         coin_reward = round(
-            (50 + streak * 10) * diff_coin_mult * star_mult * shrine_star_mult * asc_wealth_mult * mut_coin_m * boss_mult
+            (20 + min(streak, 50) * 2) * diff_coin_mult * star_mult * shrine_star_mult * asc_wealth_mult * mut_coin_m * boss_mult
         )
         _add_coins(coin_reward, notices=notice_sink)
 
@@ -2628,8 +2661,7 @@ def owob(save: bool = True, out_buf: list[str] | None = None, silent: bool = Fal
             _dirty_gems_eq = True
         if star_eq["uses"] <= 0:
             tier = star_eq["tier"]
-            if not silent:
-                end_lines.append(f"Your {rarity_colours.get(tier, '')}{tier} star{RESET} gem broke!")
+            notice_sink.append(f"Your {rarity_colours.get(tier, '')}{tier} star{RESET} gem broke!")
             equipped_gems["star"] = None
             _dirty_gems_eq = True
             _try_auto_equip("star", notice_sink)
@@ -2719,14 +2751,29 @@ def _bulk_battle(count: int) -> None:
         f"{grey}────────────────────────────────────────{RESET}",
     ]
 
-    gem_gains = []
-    for gt in GEM_TYPES:
-        for tier in GEM_TIERS:
+    gem_icons = {"diamond": "♦", "heart": "♥", "star": "★"}
+    type_totals = {gt: 0 for gt in GEM_TYPES}
+    tier_chunks = []
+    for tier in GEM_TIERS:
+        parts = []
+        col = rarity_colours.get(tier, "")
+        for gt in GEM_TYPES:
             diff = gem_inventory[gt][tier] - start_gems[gt][tier]
             if diff > 0:
-                col = rarity_colours.get(tier, "")
-                gem_gains.append(f"{diff:,}x {col}{tier} {gt}{RESET}")
-    lines.append(f"Gems found:   {', '.join(gem_gains) if gem_gains else 'None'}")
+                type_totals[gt] += diff
+                parts.append(f"{diff:,}{gem_icons[gt]}")
+        if parts:
+            tier_chunks.append(f"{col}{tier.capitalize()}{RESET}: {' '.join(parts)}")
+
+    total_gems = sum(type_totals.values())
+    if total_gems == 0:
+        lines.append("Gems found:   None")
+    else:
+        tot_str = " ".join(f"{type_totals[gt]:,}{gem_icons[gt]}" for gt in GEM_TYPES if type_totals[gt] > 0)
+        lines.append(f"Gems found:   +{total_gems:,} ({tot_str})")
+        for i in range(0, len(tier_chunks), 2):
+            lines.append("  " + "  |  ".join(tier_chunks[i : i + 2]))
+
     if fusions > 0:
         lines.append(f"Auto-fused:   {fusions:,} gem fusion(s)")
 
@@ -2735,7 +2782,12 @@ def _bulk_battle(count: int) -> None:
         for wid in WEAPONS
         if weapons_inventory[wid] > start_weapons[wid]
     ]
-    lines.append(f"Gear found:   {', '.join(weapon_gains) if weapon_gains else 'None'}")
+    if not weapon_gains:
+        lines.append("Gear found:   None")
+    else:
+        lines.append(f"Gear found:   {', '.join(weapon_gains[:3])}")
+        for i in range(3, len(weapon_gains), 3):
+            lines.append("              " + ", ".join(weapon_gains[i : i + 3]))
 
     lvl_lines = []
     for a, old_lvl in start_levels.items():
@@ -3172,21 +3224,27 @@ def _fight_tower_floor(silent: bool = False) -> tuple[bool, int, int, str | None
         names = random.sample(_BOSS_POOL, 3)
         for slot_nr, nm in enumerate(names, 1):
             st = get_animal_stats(nm, level_override=e_lvl, include_dup_bonus=False, for_player=False)
-            hp10 = round(st["health"] * hp_m * 10)
-            str10 = max(1, round(st["strength"] * str_m * 10))
-            eteam.append([slot_nr, f"[ABYSS] {nm}", e_lvl, hp10, hp10, str10, animal_stats[nm]["role"], _ANIMAL_COLOUR[nm], 0, 0, 1.0, False])
+            g_mask, g_scale, _ = _roll_enemy_gear(True, e_lvl)
+            hp_v, str_v = _apply_gear_stat_mods(st["health"] * hp_m, st["strength"] * str_m, g_mask, g_scale)
+            hp10 = round(hp_v * 10)
+            str10 = max(1, round(str_v * 10))
+            eteam.append([slot_nr, f"[ABYSS] {nm}", e_lvl, hp10, hp10, str10, animal_stats[nm]["role"], _ANIMAL_COLOUR[nm], g_mask, 0, g_scale, False])
     elif is_boss_floor:
         nm = random.choice(_BOSS_POOL)
         st = get_animal_stats(nm, level_override=e_lvl + 10, include_dup_bonus=False, for_player=False)
-        hp10 = round(st["health"] * hp_m * 1.4 * 10)
-        str10 = max(1, round(st["strength"] * str_m * 1.2 * 10))
-        eteam.append([1, f"[FLOOR {tower_floor} BOSS] {nm}", e_lvl + 10, hp10, hp10, str10, animal_stats[nm]["role"], _ANIMAL_COLOUR[nm], 0, 0, 1.0, False])
+        g_mask, g_scale, _ = _roll_enemy_gear(True, e_lvl + 10)
+        hp_v, str_v = _apply_gear_stat_mods(st["health"] * hp_m * 1.4, st["strength"] * str_m * 1.2, g_mask, g_scale)
+        hp10 = round(hp_v * 10)
+        str10 = max(1, round(str_v * 10))
+        eteam.append([1, f"[FLOOR {tower_floor} BOSS] {nm}", e_lvl + 10, hp10, hp10, str10, animal_stats[nm]["role"], _ANIMAL_COLOUR[nm], g_mask, 0, g_scale, False])
     else:
         for slot_nr, nm in enumerate(random.sample(all_animals, 3), 1):
             st = get_animal_stats(nm, level_override=e_lvl, include_dup_bonus=False, for_player=False)
-            hp10 = round(st["health"] * hp_m * 10)
-            str10 = max(1, round(st["strength"] * str_m * 10))
-            eteam.append([slot_nr, nm, e_lvl, hp10, hp10, str10, animal_stats[nm]["role"], _ANIMAL_COLOUR[nm], 0, 0, 1.0, False])
+            g_mask, g_scale, _ = _roll_enemy_gear(False, e_lvl)
+            hp_v, str_v = _apply_gear_stat_mods(st["health"] * hp_m, st["strength"] * str_m, g_mask, g_scale)
+            hp10 = round(hp_v * 10)
+            str10 = max(1, round(str_v * 10))
+            eteam.append([slot_nr, nm, e_lvl, hp10, hp10, str10, animal_stats[nm]["role"], _ANIMAL_COLOUR[nm], g_mask, 0, g_scale, False])
 
     won, rounds_elapsed, _ = _run_combat(
         pteam,
@@ -3210,8 +3268,8 @@ def _fight_tower_floor(silent: bool = False) -> tuple[bool, int, int, str | None
         tower_best = cleared
     _dirty_endgame = True
 
-    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.15
-    c_reward = round(1000 * cleared * (5 if is_boss_floor else 1) * wealth_m)
+    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.10
+    c_reward = round(300 * cleared * (3 if is_boss_floor else 1) * wealth_m)
     _add_coins(c_reward, track_quest=False)
 
     shards = 0
@@ -3340,7 +3398,7 @@ def oworaid(args: str = "") -> None:
     t0 = time.perf_counter()
     active_player_team = [(idx, animal) for idx, animal in enumerate(team, 1) if animal is not None]
     lab_boss_mult = 1.0 + research_lab.get("boss_loot", 0) * 0.15
-    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.15
+    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.10
 
     tot_dmg = 0
     tot_coins = 0
@@ -3355,12 +3413,14 @@ def oworaid(args: str = "") -> None:
         tier = raid_state["tier"]
         b_lvl = tier * 50
         st = get_animal_stats(b_name, level_override=b_lvl, include_dup_bonus=False, for_player=False)
-        str10 = max(1, round(st["strength"] * (1.5 + tier * 0.25) * 10))
+        g_mask, g_scale, _ = _roll_enemy_gear(True, b_lvl)
+        _, str_v = _apply_gear_stat_mods(1.0, st["strength"] * (1.5 + tier * 0.25), g_mask, g_scale)
+        str10 = max(1, round(str_v * 10))
         boss_hp10 = max(10, raid_state["hp"] * 10)
         boss_max10 = max(10, raid_state["max_hp"] * 10)
         eteam = [[
             1, f"[RAID T{tier}] {b_name}", b_lvl, boss_hp10, boss_max10, str10,
-            animal_stats[b_name]["role"], _ANIMAL_COLOUR[b_name], 0, 0, 1.0, False,
+            animal_stats[b_name]["role"], _ANIMAL_COLOUR[b_name], g_mask, 0, g_scale, False,
         ]]
 
         _, _, dealt = _run_combat(
@@ -3378,13 +3438,13 @@ def oworaid(args: str = "") -> None:
         tot_dmg += dealt
 
         # Damage reward
-        dmg_coins = round(max(50, dealt * 0.15) * wealth_m * lab_boss_mult)
+        dmg_coins = round(max(20, dealt * 0.04) * wealth_m * lab_boss_mult)
         tot_coins += dmg_coins
 
         if raid_state["hp"] <= 0:
             kills += 1
             raids_defeated += 1
-            kill_coins = round(50_000 * (2 ** min(20, tier)) * wealth_m * lab_boss_mult)
+            kill_coins = round(15_000 * (2 ** min(16, tier)) * wealth_m * lab_boss_mult)
             kill_shards = max(5, tier * 10)
             tot_coins += kill_coins
             tot_shards += kill_shards
@@ -3488,8 +3548,8 @@ def owodaily() -> None:
     yesterday_str = (today - timedelta(days=1)).isoformat()
     daily_streak = (daily_streak + 1) if daily_last_date == yesterday_str else 1
     daily_last_date = today_str
-    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.15
-    reward = round((500 + daily_streak * 100) * wealth_m)
+    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.10
+    reward = round((200 + min(daily_streak, 30) * 25) * wealth_m)
     _dirty_economy = True
 
     notices: list[str] = []
@@ -3549,7 +3609,7 @@ def _sell_or_sacrifice(args: str, mode: str) -> None:
         print(f"No duplicate animals available to {mode} (at least 1 of each is kept for 'all'/rarity).")
         return
 
-    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.15
+    wealth_m = 1.0 + ascension_perks.get("wealth", 0) * 0.10
     lab_xp_m = 1.0 + research_lab.get("xp_boost", 0) * 0.10
 
     total_count = 0
@@ -3971,7 +4031,7 @@ def _refund_equipped_gem(gtype: str) -> str:
         gem_inventory[gtype][tier] += 1
         _dirty_gems_inv.add((gtype, tier))
         return f"Returned unused {tier} {gtype} gem to inventory."
-    refund = max(1, round(gem_stats[tier]["value"] * (uses / max_u)))
+    refund = max(1, round(gem_stats[tier]["value"] * (uses / max_u) * 0.5))
     _add_coins(refund, track_quest=False)
     return f"Salvaged remaining {uses}/{max_u} uses of {tier} {gtype} gem for {YELLOW}{refund:,} coins{RESET}."
 
@@ -4399,6 +4459,10 @@ def owoprofile(args: str = "") -> None:
     else:
         print("Unknown profile action. Use: list, new, use, wipe, delete.")
 
+# VERSION #######################################################################
+def owoversion() -> None:
+    print(f"OwOBot {CYAN}{BOLD}{BOT_VERSION}{RESET}")
+
 # HELP ##########################################################################
 def owohelp() -> None:
     lines = (
@@ -4433,6 +4497,7 @@ def owohelp() -> None:
         "  owo quests (q) / ach           : View daily quests & achievements",
         "  owo settings / set <k> <v>     : Speed, difficulty, auto-equip/sell/fuse",
         "  owo backup / profile           : SQLite backups & save profiles",
+        "  version (v)                    : Show current OwOBot version",
         "  exit                           : Save and quit",
     )
     frame("Help", lines)
@@ -4490,6 +4555,8 @@ _EXACT_COMMANDS = {
     "owo variants":     owovariants,
     "owovariants":      owovariants,
     "variants":         owovariants,
+    "version":          owoversion,
+    "v":                owoversion,
 }
 
 _HUNT_COMMANDS = frozenset(("owo hunt", "owohunt", "owoh", "h"))
@@ -4678,6 +4745,8 @@ def commands(raw_q: str) -> None:
             data["level"] = 0
             data["xp"] = 0
         save_game()
+    elif q == "version":
+        print("Running version 6 of owobot.py")
     else:
         print("Unknown command. Type 'owo help' for available commands.")
 
@@ -4690,8 +4759,8 @@ def _build_completion_words() -> list[str]:
         "relic", "shrine", "donate", "ascend", "confirm", "mastery", "variants",
         "lab", "research", "awaken", "tower", "fight", "raid", "mutators",
         "mutator", "guide", "cf", "slots", "bj", "quests", "ach", "achievements",
-        "settings", "set", "backup", "profile", "help", "exit", "auto", "clear",
-        "all", "heads", "tails", "cooldown", "lootbox", "premium_box", "list",
+        "settings", "set", "backup", "profile", "version", "help", "exit", "auto",
+        "clear", "all", "heads", "tails", "cooldown", "lootbox", "premium_box", "list",
         "new", "delete", "normal", "fast", "instant", "easy", "hard", "on", "off",
     }
     words.update(_ANIMAL_LOWER.keys())
