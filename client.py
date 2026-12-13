@@ -26,8 +26,8 @@ YELLOW = "\033[38;5;220m"
 RED = "\033[38;5;196m"
 CYAN = "\033[38;5;51m"
 
-DEFAULT_SERVER_URL = os.environ.get("OWO_SERVER_URL", "http://74.152.67.41:5000")
-SESSION_FILE = Path.home() / ".owobot_session.json"
+DEFAULT_SERVER_URL = os.environ.get("YXQ_SERVER_URL", "http://74.152.67.41:5000")
+SESSION_FILE = Path.home() / ".yxqbot_session.json"
 
 
 def _load_session() -> dict:
@@ -52,7 +52,7 @@ def _api_post(server_url: str, path: str, payload: dict) -> dict:
         data=body,
         headers={
             "Content-Type": "application/json",
-            "User-Agent": "OwoBotClient/1.0",
+            "User-Agent": "YxqBotClient/8.0",
         },
         method="POST",
     )
@@ -69,7 +69,7 @@ def _api_post(server_url: str, path: str, payload: dict) -> dict:
         except TimeoutError:
             if attempt == 0:
                 continue
-            return {"ok": False, "error": "Server timed out (PythonAnywhere may be waking up). Try your command again!"}
+            return {"ok": False, "error": "Server timed out. Try your command again!"}
         except urllib.error.URLError as e:
             if isinstance(e.reason, TimeoutError) and attempt == 0:
                 continue
@@ -79,14 +79,14 @@ def _api_post(server_url: str, path: str, payload: dict) -> dict:
 
 def _authenticate(session: dict) -> dict:
     server_url = session.get("server_url") or DEFAULT_SERVER_URL
-    print(f"{CYAN}{BOLD}=== OwoBot Multiplayer Client ==={RESET}")
+    print(f"{CYAN}{BOLD}=== YxqBot Multiplayer Client ==={RESET}")
     print(f"Server: {YELLOW}{server_url}{RESET}")
     print("Commands here: [L]ogin | [R]egister | [S]erver URL")
 
     while True:
         choice = input("Choose (l/r/s): ").strip().lower()
         if choice in ("s", "server"):
-            new_url = input("Enter server URL (e.g. https://yourname.pythonanywhere.com): ").strip().rstrip("/")
+            new_url = input("Enter server URL: ").strip().rstrip("/")
             if new_url:
                 if not new_url.startswith(("http://", "https://")):
                     new_url = "https://" + new_url
@@ -100,9 +100,11 @@ def _authenticate(session: dict) -> dict:
             print("Type 'l' to log in, 'r' to create a new account, or 's' to change server URL.")
             continue
 
-        username = input("Username (3-20 chars): ").strip()
+        is_register = choice in ("r", "register")
+        prompt = "Username (3-20 chars): " if is_register else "Username: "
+        username = input(prompt).strip()
         password = getpass.getpass("Password: ") if sys.stdin.isatty() else input("Password: ")
-        endpoint = "/register" if choice in ("r", "register") else "/login"
+        endpoint = "/register" if is_register else "/login"
         res = _api_post(server_url, endpoint, {"username": username, "password": password})
         if res.get("ok"):
             session["server_url"] = server_url
@@ -131,11 +133,11 @@ def main() -> None:
         session = _authenticate(session)
     else:
         print(
-            f"{CYAN}{BOLD}=== OwoBot Multiplayer ==={RESET} "
+            f"{CYAN}{BOLD}=== YxqBot Multiplayer ==={RESET} "
             f"Connected as {GREEN}{session['username']}{RESET} @ {session['server_url']}"
         )
 
-    print("Type 'owo help' to see commands, 'owo lb' for leaderboards, 'logout' to switch account, or 'exit' to quit.")
+    print("Type 'yxq help' to see commands, 'yxq lb' for leaderboards, 'logout' to switch account, or 'exit' to quit.")
 
     while True:
         try:
@@ -166,6 +168,11 @@ def main() -> None:
                 _save_session(session)
                 session = _authenticate(session)
             continue
+
+        updated_user = res.get("username")
+        if updated_user and updated_user != session.get("username"):
+            session["username"] = updated_user
+            _save_session(session)
 
         output = res.get("output", "")
         if output:
